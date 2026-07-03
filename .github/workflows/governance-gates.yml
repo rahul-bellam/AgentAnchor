@@ -1,0 +1,72 @@
+name: Governance Gates
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  governance:
+    name: AI Governance Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Diff size gate
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          git fetch origin ${{ github.base_ref }} --depth=1
+          LINES=$(git diff --stat "$BASE" | tail -1 | awk '{print $4}')
+          if [ -n "$LINES" ] && [ "$LINES" -gt 500 ]; then
+            echo "PR too large: $LINES changed lines (max 500)"
+            exit 1
+          fi
+          echo "PR size OK: ${LINES:-0} changed lines"
+
+      - name: Require AI attribution
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          if git log --format=%B "$BASE"..HEAD | grep -qi "Co-Authored-By"; then
+            echo "AI attribution found"
+          else
+            echo "::warning::No Co-Authored-By trailer found. Add one if this PR is AI-assisted."
+          fi
+
+      - name: Check governance docs present
+        run: |
+          for f in AGENTS.md AI_AGENT_CONSTITUTION.md SECURITY.md; do
+            if [ ! -f "$f" ]; then
+              echo "Missing governance file: $f"
+              exit 1
+            fi
+          done
+          echo "Core governance files present"
+
+  # Add your language-specific jobs below:
+  # lint-and-test:
+  #   name: Lint / Type Check / Test
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Setup language toolchain
+  #       ...
+  #     - name: Lint
+  #       run: ...
+  #     - name: Type check
+  #       run: ...
+  #     - name: Test
+  #       run: ...
+  #
+  # security-scan:
+  #   name: Security Scan
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Run SAST
+  #       ...
+  #     - name: Dependency audit
+  #       ...
+  #     - name: Secret scan
+  #       ...
