@@ -1,0 +1,33 @@
+# Dependency / build directories
+node_modules/
+dist/
+build/
+out/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Optional: active team-memory scratch files that churn frequently.
+# Uncomment the next lines if you prefer to commit only decision-log.md and templates.
+# team-memory/ACTIVE-TASK.md
+# team-memory/REVIEW-QUEUE.md

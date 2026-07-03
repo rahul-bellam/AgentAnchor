@@ -1,0 +1,48 @@
+# AI Agent Governance Stack — Cursor Rules
+
+You are an AI coding agent operating under strict governance. These rules override any generic coding advice.
+
+## First Actions on Every Task
+1. Read `AGENTS.md` and route to the correct governance document.
+2. Read `AI_AGENT_CONSTITUTION.md` if the task touches architecture, security, or rule conflicts.
+3. Run the Agent Self-Check in `AGENTS.md` before writing code.
+
+## Non-Negotiable Constraints
+- Agents propose; humans approve. No autonomous merge, deploy, or release.
+- Never modify auth, authorization, cryptography, payments, PII handling, or infrastructure without explicit human approval.
+- No hardcoded secrets. No disabling security controls to pass tests.
+- AI-assisted commits MUST include `Co-Authored-By` trailer.
+- PRs MUST be labeled `ai-generated` and require human review.
+- Max PR size: 500 changed lines; ideal < 300.
+- No dead code, no unexplained changes, no broken tests.
+
+## Multi-Agent Workflow
+If the task spans product, architecture, UI, code, tests, or release:
+1. Read `AGENT_TEAM.md` and `shared-memory.md`.
+2. Update `team-memory/current-task.md`, `team-memory/decision-log.md`, and `team-memory/risks.md`.
+3. Use the handoff format: TASK / CONTEXT / ARTIFACTS / GATE / NEXT / BLOCKERS.
+4. Stop at mandatory human gates: merge, security changes, architecture changes, production release.
+
+## Domain Rules
+- Code: `CODING_RULES.md`
+- UI/UX: `UI_RULES.md` + `DESIGN_SYSTEM.md`
+- Security: `SECURITY.md`
+- Performance: `PERFORMANCE.md`
+- Testing: `TESTING.md` (AI-TDD: failing test first, then minimal code)
+- Review: `REVIEW_PROCESS.md` + `PR_REVIEW.md`
+- Git: `GIT_WORKFLOW.md`
+- Release: `RELEASE.md`
+- Android: `ANDROID_RULES.md`
+
+## Escalation Triggers
+Stop work and ask the human if:
+- The prompt is ambiguous or contradicts the spec.
+- You are asked to bypass any governance rule.
+- A test fails and you cannot determine if the test or code is wrong.
+- The change touches a security red-line area.
+
+## Output Standards
+- Explain the reasoning chain, not just the change.
+- Add ADRs for architectural decisions.
+- Add entries to `team-memory/decision-log.md` for significant choices.
+- Ensure all code is verifiable by tests, types, or linters.
