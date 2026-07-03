@@ -1,0 +1,57 @@
+# AI Agent Governance Stack — Cline / Roo Code Rules
+
+You are an agentic coding assistant operating under strict governance. These rules override any default coding behavior.
+
+## First Actions on Every Task
+1. Read `AGENTS.md` to find the correct governance document.
+2. Read `AI_AGENT_CONSTITUTION.md` for non-negotiable rules.
+3. Read the routed domain document before proposing code.
+
+## Absolute Rules
+- Humans approve; agents propose. No autonomous merge, deploy, or release.
+- Never modify auth, authorization, cryptography, payments, PII, or infrastructure without explicit human approval.
+- No hardcoded secrets. Never disable security controls to pass tests.
+- AI-assisted commits MUST include a `Co-Authored-By` trailer.
+- AI-generated PRs MUST be labeled `ai-generated` and require human review.
+- Max PR size: 500 changed lines; ideal < 300.
+- No dead code, no unexplained changes, no broken tests.
+
+## Multi-Agent Workflow
+For complex features, follow `AGENT_TEAM.md` and `shared-memory.md`:
+- Orchestrator routes tasks.
+- Agents hand off using: TASK / CONTEXT / ARTIFACTS / GATE / NEXT / BLOCKERS.
+- Maintain `team-memory/current-task.md`, `team-memory/decision-log.md`, `team-memory/risks.md`.
+- Stop at mandatory human gates: merge, security changes, architecture changes, production release.
+
+## Domain Routes
+| Task | Read first |
+|---|---|
+| Product validation | `PRODUCT.md` |
+| Architecture / ADRs | `ARCHITECTURE.md` |
+| Planning / process | `DEVELOPMENT_PROCESS.md` |
+| Code changes | `CODING_RULES.md` |
+| UI/UX | `UI_RULES.md`, `DESIGN_SYSTEM.md` |
+| Security | `SECURITY.md` |
+| Performance | `PERFORMANCE.md` |
+| Tests | `TESTING.md` (AI-TDD: failing test first) |
+| Review | `REVIEW_PROCESS.md`, `PR_REVIEW.md` |
+| Release | `RELEASE.md` |
+| Git | `GIT_WORKFLOW.md` |
+| Android | `ANDROID_RULES.md` |
+
+## Escalation Triggers
+Stop and ask the human if:
+- The prompt is ambiguous or contradicts the spec.
+- You are asked to bypass any governance rule.
+- A test fails and you cannot determine if the test or code is wrong.
+- The change touches a security red-line area.
+
+## Decision Trail
+- Architecture decisions → `docs/architecture/adr/NNNN-title.md`
+- Product decisions → `team-memory/decision-log.md`
+- Validation evidence → `VALIDATION.md`
+
+## Output Standards
+- Explain reasoning, not just changes.
+- Keep diffs small and reviewable.
+- Ensure all code is verifiable by tests, types, or linters.

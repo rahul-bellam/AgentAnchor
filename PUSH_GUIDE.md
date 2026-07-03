@@ -60,6 +60,8 @@ git branch -M main
 git push -u origin main
 ```
 
+For detailed agent-by-agent consumption instructions, see [SKILL_USAGE.md](SKILL_USAGE.md).
+
 ## Step 3: Adopt the Stack in a Real Project
 
 ### Option A: Copy into an Existing Repo
@@ -70,11 +72,13 @@ cd /path/to/your-project
 
 git checkout -b chore/adopt-ai-governance
 
+# Copy governance docs
 cp -r /path/to/ai-agent-governance-stack/{AGENTS.md,AI_AGENT_CONSTITUTION.md,*.md,skills,team-memory} ./
 
-# Platform-specific file: pick one or more
+# Pick the platform file(s) for your agent(s)
 cp /path/to/ai-agent-governance-stack/CLAUDE.md ./           # Claude Code
 cp /path/to/ai-agent-governance-stack/.cursorrules ./        # Cursor
+cp /path/to/ai-agent-governance-stack/.clinerules ./         # Cline / Roo Code
 cp -r /path/to/ai-agent-governance-stack/.github ./          # GitHub Copilot
 
 git add .

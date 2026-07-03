@@ -22,7 +22,9 @@ This repo fixes that by giving your agents a rulebook, a team structure, and a d
 | [AGENT_TEAM.md](AGENT_TEAM.md) | Multi-agent team skill: orchestrator, coder, tester, reviewer, security, etc. |
 | [CLAUDE.md](CLAUDE.md) | Claude Code auto-loaded instructions |
 | [.cursorrules](.cursorrules) | Cursor auto-loaded rules |
+| [.clinerules](.clinerules) | Cline / Roo Code auto-loaded rules |
 | [.github/copilot-instructions.md](.github/copilot-instructions.md) | GitHub Copilot / Codex Agent instructions |
+| [SKILL_USAGE.md](SKILL_USAGE.md) | How other people use this as an agent skill |
 | [PUSH_GUIDE.md](PUSH_GUIDE.md) | How to publish this stack and adopt it in other repos |
 | [.github/workflows/governance-gates.yml](.github/workflows/governance-gates.yml) | CI gates for diff size, AI attribution, and governance docs |
 | [PRODUCT.md](PRODUCT.md) | Validate ideas before writing code |
