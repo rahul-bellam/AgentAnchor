@@ -58,21 +58,182 @@ If you move them, update cross-references in `AGENTS.md`.
 
 ## Step 3: Start the Shared Memory
 
-Initialize the team-memory files. Templates are provided.
+The templates in `team-memory/` are already named to match the skill files. Use them directly as the active shared memory:
 
 ```bash
-cp team-memory/current-task.md team-memory/ACTIVE-TASK.md
-cp team-memory/decision-log.md team-memory/PROJECT-DECISIONS.md
-cp team-memory/feature-plan.md team-memory/FEATURE-PLAN.md
-cp team-memory/risks.md team-memory/ACTIVE-RISKS.md
-cp team-memory/review-queue.md team-memory/REVIEW-QUEUE.md
+ls team-memory/
+# current-task.md  decision-log.md  feature-plan.md  review-queue.md  risks.md
 ```
 
 Tell your orchestrator agent to read and update these files on every handoff.
 
 ---
 
-## Step 4: Run Your First Task
+## Step 4: How to Use Each Agent Type
+
+Use these prompts to invoke a specific agent directly. Each prompt tells the agent which skill file and governance docs to read, and what shared-memory files to update.
+
+### Orchestrator Agent
+**When to use:** Any multi-step task where you are not sure which specialist should start.
+
+**Prompt:**
+```
+@orchestrator TASK: <describe the user request>
+Read skills/orchestrator.md and AGENT_TEAM.md. Create or update team-memory/current-task.md, then route to the correct specialist agent using the handoff protocol. Stop at every mandatory human gate.
+```
+
+**Expected output:**
+- Updated `team-memory/current-task.md`
+- A handoff command to the next agent
+
+---
+
+### Product Agent
+**When to use:** You have a new idea or feature and need validation before building.
+
+**Prompt:**
+```
+@product-agent TASK: Validate <feature idea>
+Read skills/product-agent.md and PRODUCT.md. Search the web for evidence that this problem is real. Write a product brief in product-briefs/YYYYMMDD-feature-name.md, score it using the Cool Project vs. Product Score, and append the decision to team-memory/decision-log.md.
+```
+
+**Expected output:**
+- `product-briefs/YYYYMMDD-feature-name.md`
+- Decision logged in `team-memory/decision-log.md`
+- Gate result: PASS (score ≥ 14), FAIL, or ESCALATE
+
+---
+
+### Architect Agent
+**When to use:** You need system design, technology choice, or a new ADR.
+
+**Prompt:**
+```
+@architect-agent TASK: Design architecture for <feature>
+Read skills/architect-agent.md and ARCHITECTURE.md. Read the product brief at <path>. Evaluate alternatives, search the web for current best practices, and write ADRs in docs/architecture/adr/NNNN-title.md. Append decisions to team-memory/decision-log.md.
+```
+
+**Expected output:**
+- `docs/architecture/adr/NNNN-title.md`
+- Updated architecture overview if boundaries changed
+- Gate result: PASS, FAIL, or ESCALATE
+
+---
+
+### UI/UX Agent
+**When to use:** You need a screen, flow, or component design.
+
+**Prompt:**
+```
+@ui-agent TASK: Design <screen or flow>
+Read skills/ui-agent.md, UI_RULES.md, and DESIGN_SYSTEM.md. Read the product brief and ADRs. Produce docs/design/screen-or-flow-name.md with tokens, states, accessibility notes, and an AI-slop audit. Append design decisions to team-memory/decision-log.md.
+```
+
+**Expected output:**
+- `docs/design/screen-or-flow-name.md`
+- Token usage list
+- Gate result: PASS, FAIL, or ESCALATE
+
+---
+
+### Security Agent
+**When to use:** Any change touching auth, crypto, payments, PII, infra, or before final merge/release.
+
+**Prompt:**
+```
+@security-agent TASK: Security review for <change>
+Read skills/security-agent.md, SECURITY.md, and AI_AGENT_CONSTITUTION.md. Review the artifacts at <paths>. Log risks in team-memory/risks.md. Return PASS, BLOCK, or ESCALATE. BLOCK immediately on any red-line area without documented human approval.
+```
+
+**Expected output:**
+- Security review comments
+- Updated `team-memory/risks.md`
+- Gate result: PASS, BLOCK, or ESCALATE
+
+---
+
+### Coder Agent
+**When to use:** You have an approved spec and ADR and need implementation.
+
+**Prompt:**
+```
+@coder-agent TASK: Implement <concern> for <feature>
+Read skills/coder-agent.md, CODING_RULES.md, DEVELOPMENT_PROCESS.md, and GIT_WORKFLOW.md. Read the spec/ADR/design docs. Create a branch named feat/<name> or fix/<name>. Implement one concern per PR, keep the diff under 300 lines, run local lint/type/tests, and commit with a Co-Authored-By trailer.
+```
+
+**Expected output:**
+- Code changes in a short-lived branch
+- A PR labeled `ai-generated`
+- Gate result: PASS, FAIL, or ESCALATE
+
+---
+
+### Tester Agent
+**When to use:** Code is implemented and needs tests or verification.
+
+**Prompt:**
+```
+@tester-agent TASK: Verify <feature> implementation
+Read skills/tester-agent.md and TESTING.md. Read the spec, ADRs, and PR diff. Write behavior-focused tests covering happy path, edge cases, and error paths. Run the test suite and report defects. Gate result: PASS, FAIL, or ESCALATE.
+```
+
+**Expected output:**
+- New or updated tests
+- Test report with defects
+- Gate result: PASS, FAIL, or ESCALATE
+
+---
+
+### Reviewer Agent
+**When to use:** A PR is ready and needs code review before human/security final gate.
+
+**Prompt:**
+```
+@reviewer-agent TASK: Review PR <link>
+Read skills/reviewer-agent.md, REVIEW_PROCESS.md, and PR_REVIEW.md. Read the PR diff, spec, ADRs, and test report. Verify diff size, labels, CI status, and governance compliance. Post structured comments and return PASS, REQUEST CHANGES, or ESCALATE.
+```
+
+**Expected output:**
+- Structured review comments
+- Review summary
+- Gate result: PASS, REQUEST CHANGES, or ESCALATE
+
+---
+
+### Release Agent
+**When to use:** You are cutting a release or rollback.
+
+**Prompt:**
+```
+@release-agent TASK: Prepare release vX.Y.Z
+Read skills/release-agent.md and RELEASE.md. Compile release notes, verify all gates, document rollback steps, and prepare monitoring plan. Request explicit human approval before any deploy.
+```
+
+**Expected output:**
+- Release notes
+- Rollback plan
+- Release checklist
+- Gate result: PASS, FAIL, or ESCALATE
+
+---
+
+### Auditor Agent
+**When to use:** Periodic health check or after an incident.
+
+**Prompt:**
+```
+@auditor-agent TASK: Run <security|quality|performance|architecture|compliance> audit
+Read skills/auditor-agent.md and AUDIT.md. Run static analysis, security scans, and review ADRs/decisions against the codebase. Write findings to audits/YYYY-MM-DD-audit-type.md and propose governance updates if systemic gaps are found.
+```
+
+**Expected output:**
+- `audits/YYYY-MM-DD-audit-type.md`
+- Findings with severity and owners
+- Gate result: PASS or ESCALATE
+
+---
+
+## Step 5: Run Your First Full Task
 
 ### Example: Add a user invitation feature
 
@@ -80,7 +241,7 @@ Tell your orchestrator agent to read and update these files on every handoff.
 > "Orchestrator, start task TSK-2026-0001: add user invitation flow."
 
 **Orchestrator agent does:**
-1. Creates `team-memory/ACTIVE-TASK.md`.
+1. Creates `team-memory/current-task.md`.
 2. Hands off to **Product Agent**.
 
 **Product Agent does:**
@@ -98,7 +259,7 @@ Tell your orchestrator agent to read and update these files on every handoff.
 **Security Agent does:**
 1. Reads [SECURITY.md](SECURITY.md).
 2. Reviews the ADR and product brief.
-3. Logs risks in `team-memory/ACTIVE-RISKS.md`.
+3. Logs risks in `team-memory/risks.md`.
 4. If no red lines, hands off to **UI/UX Agent** (if UI) or **Coder Agent**.
 
 **UI/UX Agent does:**
@@ -133,7 +294,7 @@ Tell your orchestrator agent to read and update these files on every handoff.
 
 ---
 
-## Step 5: Enforce in CI
+## Step 6: Enforce in CI
 
 Add these checks to your CI pipeline:
 
@@ -163,7 +324,7 @@ jobs:
 
 ---
 
-## Step 6: Human Approval Points
+## Step 7: Human Approval Points
 
 Humans MUST approve before:
 - Any merge to `main`
@@ -176,9 +337,9 @@ Never let an agent self-approve.
 
 ---
 
-## Step 7: Update the Decision Log
+## Step 8: Update the Decision Log
 
-After every significant choice, append to `team-memory/PROJECT-DECISIONS.md`:
+After every significant choice, append to `team-memory/decision-log.md`:
 
 ```markdown
 ## DEC-2026-0042 — Use email-based invitations — 2026-07-03 10:15 IST
@@ -194,7 +355,7 @@ After every significant choice, append to `team-memory/PROJECT-DECISIONS.md`:
 
 ### Claude Code
 ```
-Read AGENTS.md and AGENT_TEAM.md. For this task, follow the orchestrator workflow, read the relevant governance documents, and update team-memory/ACTIVE-TASK.md on every handoff.
+Read AGENTS.md and AGENT_TEAM.md. For this task, follow the orchestrator workflow, read the relevant governance documents, and update team-memory/current-task.md on every handoff.
 ```
 
 ### Cursor
@@ -221,13 +382,13 @@ All AI-generated code must pass governance gates, be reviewed by a human, and in
 git log --grep="Co-Authored-By"
 
 # Check current task status
-cat team-memory/ACTIVE-TASK.md
+cat team-memory/current-task.md
 
 # Review active risks
-cat team-memory/ACTIVE-RISKS.md
+cat team-memory/risks.md
 
 # List pending reviews
-cat team-memory/REVIEW-QUEUE.md
+cat team-memory/review-queue.md
 ```
 
 ---
@@ -241,7 +402,7 @@ cat team-memory/REVIEW-QUEUE.md
 | Agent skips tests | Use AI-TDD: failing test first, then minimal code |
 | AI slop UI | Run UI audit against [UI_RULES.md](UI_RULES.md) banned list |
 | Security issue | Stop workflow; escalate to human; do not let agent patch autonomously |
-| Lost reasoning | Check `team-memory/PROJECT-DECISIONS.md` and ADRs |
+| Lost reasoning | Check `team-memory/decision-log.md` and ADRs |
 
 ---
 
