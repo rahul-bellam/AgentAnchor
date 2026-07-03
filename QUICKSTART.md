@@ -15,7 +15,7 @@ By the end of this guide, your AI agents will:
 Copy all `.md` files into your repo root:
 
 ```bash
-cp -r ai-agent-governance-stack/* ./your-project/
+cp -r agentanchor/* ./your-project/
 ```
 
 Or, if you want to keep them in a subfolder:

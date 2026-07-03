@@ -1,4 +1,4 @@
-# AI Agent Governance Stack
+# AgentAnchor
 
 A strict, production-ready governance system for teams building software with AI agents. This repo turns "vibe coding" into **agentic engineering**: spec-driven, review-gated, security-first, and human-accountable.
 

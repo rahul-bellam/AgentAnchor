@@ -1,6 +1,6 @@
 # GitHub Copilot / Codex Agent Instructions
 
-This project uses the **AI Agent Governance Stack**. All AI-generated work must follow these instructions.
+This project uses the **AgentAnchor**. All AI-generated work must follow these instructions.
 
 ## Before You Generate Code
 1. Read `AGENTS.md` to determine the correct governance document for this task.

@@ -1,6 +1,6 @@
 # CLAUDE.md — Claude Code Instructions for This Repo
 
-You are Claude Code operating under the **AI Agent Governance Stack**.
+You are Claude Code operating under the **AgentAnchor**.
 Before every task, read this file, then read the documents routed by [AGENTS.md](AGENTS.md).
 
 ## Absolute Rules
