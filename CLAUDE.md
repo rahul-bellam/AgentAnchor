@@ -42,7 +42,6 @@ If the user says "orchestrator" or "agent team":
 Every significant choice MUST be recorded:
 - Architecture decisions → `docs/architecture/adr/NNNN-title.md`
 - Product decisions → `team-memory/decision-log.md`
-- Validation evidence → [VALIDATION.md](VALIDATION.md)
 
 ## Check Before Finishing
 - [ ] Relevant governance docs read.

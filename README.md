@@ -24,8 +24,6 @@ This repo fixes that by giving your agents a rulebook, a team structure, and a d
 | [.cursorrules](.cursorrules) | Cursor auto-loaded rules |
 | [.clinerules](.clinerules) | Cline / Roo Code auto-loaded rules |
 | [.github/copilot-instructions.md](.github/copilot-instructions.md) | GitHub Copilot / Codex Agent instructions |
-| [SKILL_USAGE.md](SKILL_USAGE.md) | How other people use this as an agent skill |
-| [PUSH_GUIDE.md](PUSH_GUIDE.md) | How to publish this stack and adopt it in other repos |
 | [.github/workflows/governance-gates.yml](.github/workflows/governance-gates.yml) | CI gates for diff size, AI attribution, and governance docs |
 | [PRODUCT.md](PRODUCT.md) | Validate ideas before writing code |
 | [DOCUMENTATION.md](DOCUMENTATION.md) | Single chronological decision log |
@@ -44,7 +42,6 @@ This repo fixes that by giving your agents a rulebook, a team structure, and a d
 | [ANDROID_RULES.md](ANDROID_RULES.md) | Jetpack Compose / Kotlin specifics |
 | [CHECKLISTS.md](CHECKLISTS.md) | Pre-flight, pre-review, pre-release checklists |
 | [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md) | What "done" actually means |
-| [VALIDATION.md](VALIDATION.md) | Evidence for the rules |
 
 ## Quick Start
 

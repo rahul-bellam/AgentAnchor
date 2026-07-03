@@ -406,10 +406,6 @@ cat team-memory/review-queue.md
 
 ---
 
-## Publish This Stack
-
-To push this governance stack to its own repo and adopt it in other projects, follow [PUSH_GUIDE.md](PUSH_GUIDE.md).
-
 ## Next Steps
 
 1. Read [AGENTS.md](AGENTS.md) end-to-end once.
