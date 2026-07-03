@@ -123,44 +123,12 @@ git subtree pull --prefix .ai-governance \
 
 ## Step 5: Set Up CI Governance Gates
 
-Add `.github/workflows/governance-gates.yml` to your project:
+Use the included `.github/workflows/governance-gates.yml`. It enforces:
+- PR diff size ≤ 500 lines
+- Presence of `Co-Authored-By` if AI-assisted
+- Presence of core governance files (`AGENTS.md`, `AI_AGENT_CONSTITUTION.md`, `SECURITY.md`)
 
-```yaml
-name: Governance Gates
-on:
-  pull_request:
-    branches: [main]
-jobs:
-  governance:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Diff size gate
-        run: |
-          LINES=$(git diff --stat origin/main | tail -1 | awk '{print $4}')
-          if [ -n "$LINES" ] && [ "$LINES" -gt 500 ]; then
-            echo "PR too large: $LINES changed lines (max 500)"
-            exit 1
-          fi
-
-      - name: Require AI attribution
-        run: |
-          if git log --format=%B origin/main..HEAD | grep -q "Co-Authored-By"; then
-            echo "AI attribution found"
-          else
-            echo "Warning: no Co-Authored-By trailer found"
-          fi
-
-      - name: Label check
-        run: |
-          # Add your own label enforcement if using GitHub Actions
-          echo "Ensure PR is labeled ai-generated if AI-assisted"
-```
-
-Also add language-specific lint, test, type-check, and security-scan jobs.
+Also add language-specific lint, test, type-check, and security-scan jobs in the same workflow.
 
 ## Step 6: Run Your First Feature Through the Workflow
 
