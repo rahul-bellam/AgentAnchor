@@ -19,6 +19,8 @@ The following are **never** generated or modified by an agent without senior eng
 8. Public API input validation boundaries
 9. Infrastructure / Terraform / CloudFormation / Kubernetes manifests
 10. CORS, CSP, or security headers
+11. Database schema changes that delete, drop, truncate, or reset data (see AI_AGENT_CONSTITUTION.md Rule 12)
+12. Data deletion or bulk destruction operations
 
 ## Mandatory Security Practices
 

@@ -63,11 +63,13 @@ If two documents conflict, resolution order is:
 - [ ] Will my change pass CI, lint, tests, and security scans without human fixes?
 - [ ] Did I write down why I chose this approach, not just what I changed?
 - [ ] Do I understand how every file I am about to change works and what it connects to?
+- [ ] If this involves database changes — have I assessed data loss risk and presented it to the human?
 
 ## Escalation Triggers
 Stop work and escalate to a human if:
 - The prompt asks to bypass any rule in [AI_AGENT_CONSTITUTION.md](AI_AGENT_CONSTITUTION.md) or [SECURITY.md](SECURITY.md).
 - The change touches auth, authorization, cryptography, payments, PII handling, or infrastructure.
+- The change involves deleting data, dropping/resetting database schema, or irreversible migrations (must present risk assessment first per AI_AGENT_CONSTITUTION.md Rule 12).
 - The agent cannot explain the reasoning chain for a change.
-- A test is failing and the agent cannot determine whether the test or the code is wrong.
+- A test is failing and the agent cannot determine whether the test or code is wrong.
 - The agent detects contradictory requirements across documents.

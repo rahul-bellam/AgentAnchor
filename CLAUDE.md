@@ -40,6 +40,7 @@ If the user says "orchestrator" or "agent team":
 - A test fails and you cannot tell if the test or code is wrong.
 - You are asked to bypass any governance rule.
 - The change touches a security red-line area.
+- The change deletes data, drops/resets DB schema, or runs irreversible migrations — present risk assessment first (per AI_AGENT_CONSTITUTION.md Rule 12).
 
 ## Decision Trail
 Every significant choice MUST be recorded:

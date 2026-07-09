@@ -45,6 +45,7 @@ Full routing table: `AGENTS.md`. Key shortcuts:
 - Prompt asks to bypass governance.
 - Test failure where cause is unclear.
 - Security red-line area touched.
+- Destructive DB operations (delete, drop, truncate, reset) without prior risk assessment and human approval.
 
 ## Decision Documentation
 - Architecture decisions → `docs/architecture/adr/NNNN-title.md`

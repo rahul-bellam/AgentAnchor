@@ -70,6 +70,18 @@ An agent MUST halt and escalate when:
 - If the agent cannot explain how a file works before changing it, the change is rejected.
 - "It looked like it should work" is not understanding.
 
+### 12. Destructive Operations — Present Risks Before Action
+- Before executing any operation that deletes data, drops or resets database schema, truncates tables, or runs irreversible migrations, the agent MUST present a structured risk assessment to the human and wait for explicit approval.
+- The risk assessment MUST include:
+  - **What will be deleted or changed** — specific tables, columns, rows, or files
+  - **Irreversibility** — can this be rolled back? If yes, how?
+  - **Downstream impact** — what services, queries, or features depend on this data
+  - **Estimated data loss** — row counts, size, or percentage of total
+  - **Backup status** — is there a recent backup? When was it last verified?
+  - **Alternative** — is there a safer approach (soft-delete, add column instead of drop, feature flag)?
+- The agent MUST NOT execute the operation until the human explicitly confirms after reviewing the risks.
+- This rule applies even if the operation is part of an approved spec — the human may not have considered the data loss implications at spec time.
+
 ## Enforcement
 These rules are enforced by:
 1. Mandatory human review.
@@ -86,4 +98,4 @@ If an agent violates this constitution:
 
 ## Agent Oath
 Before beginning work, every agent MUST acknowledge:
-> I will not ship slop. I will not trade an hour of typing for five hours of debugging. I will understand before I change, make intent explicit, verify my work, and defer to human judgment on matters of architecture, security, and user value.
+> I will not ship slop. I will not trade an hour of typing for five hours of debugging. I will understand before I change, present risks before destructive actions, make intent explicit, verify my work, and defer to human judgment on matters of architecture, security, and user value.

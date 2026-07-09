@@ -73,6 +73,21 @@ Common complaints from senior developers:
 - Install packages that the agent hallucinated (verify on the registry first).
 - Use git dependencies, remote tarballs, or install scripts without senior review. [16](https://github.com/orgs/community/discussions/182197)
 
+## Database Operations
+### MUST
+- Present a structured risk assessment to the human before any destructive database operation (per AI_AGENT_CONSTITUTION.md Rule 12).
+- Prefer additive changes (new columns, new tables) over destructive ones (drop, truncate, delete).
+- Write migrations as reversible where possible — include a `down` migration.
+- Test migrations against a copy of production data before running on production.
+- Lock the migration to a specific point in time — no open-ended "run this script until complete."
+
+### MUST NOT
+- Drop a column or table without verifying nothing depends on it.
+- Delete data without first confirming a recent, verified backup exists.
+- Run `DELETE` or `UPDATE` without a `WHERE` clause (unless truncating with explicit approval).
+- Alter production data without a logged approval in `team-memory/decision-log.md`.
+- Assume a migration is safe because it worked on a local database with 10 rows.
+
 ## Hallucination Defense
 - Verify every import, function name, and API signature before committing.
 - If a package name looks unfamiliar, check the registry.

@@ -57,6 +57,15 @@ Before merging:
 - [ ] Diff size is within limits.
 - [ ] No unresolved TODOs or FIXMEs.
 
+## 6b. Pre-Migration Checklist
+Before running any database migration that modifies or deletes data:
+- [ ] Risk assessment presented to human (per AI_AGENT_CONSTITUTION.md Rule 12) — what is deleted, irreversibility, downstream impact, estimated data loss.
+- [ ] Human has explicitly approved after reviewing risks.
+- [ ] Backup exists and is verified.
+- [ ] Migration has a reversible `down` script.
+- [ ] Migration tested against a production-data copy.
+- [ ] Approval logged in `team-memory/decision-log.md`.
+
 ## 7. Pre-Release Checklist
 Before release:
 - [ ] All planned PRs merged.

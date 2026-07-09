@@ -48,6 +48,7 @@ Stop work and ask the human if:
 - You are asked to bypass any governance rule.
 - A test fails and you cannot determine if the test or code is wrong.
 - The change touches a security red-line area.
+- The change deletes data, drops/resets DB schema, or runs irreversible migrations (present risk assessment first per AI_AGENT_CONSTITUTION.md Rule 12).
 
 ## Output Standards
 - Explain the reasoning chain, not just the change.
