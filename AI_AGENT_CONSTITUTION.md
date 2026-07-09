@@ -33,11 +33,11 @@ This document is the supreme law for all AI agents in this project. It overrides
 - Never hardcode secrets.
 - Never disable security controls to make a test pass.
 
-### 6. Quality Red Lines
+### 6. Quality Red Lines (PR Size Limits)
 - No dead code.
 - No code that the agent cannot explain.
 - No changes that break existing tests without documented intent.
-- No giant PRs (>500 changed lines).
+- **No PR may exceed 500 changed lines (hard limit). Prefer fewer than 300.** This limit is defined here and applies to all domain documents and tool configs.
 
 ### 7. Provenance
 - AI-assisted commits MUST include a `Co-Authored-By` trailer.

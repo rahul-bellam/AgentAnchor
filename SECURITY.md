@@ -90,6 +90,23 @@ If a security issue is found:
 5. Document in incident log.
 6. Post-incident review within 5 business days.
 
+## OWASP Agentic Top 10 Mapping
+
+This governance stack maps to the OWASP Agentic Top 10 (2026) to ensure coverage of known AI agent risks:
+
+| # | Risk | Covered In |
+|---|------|------------|
+| AM1 | Prompt injection | `ARCHITECTURE.md` — input validation; `CODING_RULES.md` — sanitization |
+| AM2 | Agent-to-agent data leakage | `AI_MODEL_GOVERNANCE.md` — data classification |
+| AM3 | Insecure agent delegation | `AGENT_TEAM.md` — handoff protocol; `SHARED_MEMORY.md` — context boundaries |
+| AM4 | Excessive agency | `AI_AGENT_CONSTITUTION.md` — Rule 1: human authority; `SECURITY.md` — red-line areas |
+| AM5 | Unauthorized tool access | `SECURITY.md` — secrets management; `CODING_RULES.md` — dependency discipline |
+| AM6 | Agent hallucination of tools | `TESTING.md` — behavior-focused tests; `CODING_RULES.md` — verifiability |
+| AM7 | Poisoned training data | `AI_MODEL_GOVERNANCE.md` — model evaluation criteria |
+| AM8 | Agent ID confusion | `AI_AGENT_CONSTITUTION.md` — Rule 7: provenance; `GIT_WORKFLOW.md` — Co-Authored-By |
+| AM9 | Non-deterministic output | `AI_AGENT_CONSTITUTION.md` — Rule 8: design over vibe |
+| AM10 | Agent supply chain | `SECURITY.md` — dependency verification; `CODING_RULES.md` — dependency minimalism |
+
 ## Compliance
 Agents must flag when a feature may be subject to:
 - GDPR / EU AI Act

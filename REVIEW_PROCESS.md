@@ -16,7 +16,7 @@ AI agents are fast but overconfident. Code review is the primary defense against
 ## Pre-Review Agent Checklist
 Before submitting for review, the agent MUST:
 - [ ] Link the PR to the relevant issue / spec / ADR.
-- [ ] Keep the diff under 300 changed lines (hard limit 500).
+- [ ] Keep the diff within limits per AI_AGENT_CONSTITUTION.md Rule 6 (≤ 300 target, 500 hard limit).
 - [ ] Explain the "why" in the PR description.
 - [ ] Call out non-obvious decisions and trade-offs.
 - [ ] Confirm CI passes (lint, type check, tests, security scan).

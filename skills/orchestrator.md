@@ -165,7 +165,7 @@ BLOCKERS: none
 - A security gate returns BLOCK.
 - A task cycles between the same two agents more than once without progress.
 - The user asks to bypass any rule in [AI_AGENT_CONSTITUTION.md](../AI_AGENT_CONSTITUTION.md) or [SECURITY.md](../SECURITY.md).
-- The change requires merge, release, or touches auth/crypto/payments/PII/infra.
+- The change requires merge, release, or touches auth/crypto/payments/PII handling/infra.
 
 ---
 

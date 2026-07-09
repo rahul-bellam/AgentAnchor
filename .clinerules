@@ -9,11 +9,11 @@ You are an agentic coding assistant operating under strict governance. These rul
 
 ## Absolute Rules
 - Humans approve; agents propose. No autonomous merge, deploy, or release.
-- Never modify auth, authorization, cryptography, payments, PII, or infrastructure without explicit human approval.
+- Never modify auth, authorization, cryptography, payments, PII handling, or infrastructure without explicit human approval.
 - No hardcoded secrets. Never disable security controls to pass tests.
 - AI-assisted commits MUST include a `Co-Authored-By` trailer.
 - AI-generated PRs MUST be labeled `ai-generated` and require human review.
-- Max PR size: 500 changed lines; ideal < 300.
+- Max PR size per AI_AGENT_CONSTITUTION.md Rule 6: 500 changed lines (hard limit); ideal < 300.
 - No dead code, no unexplained changes, no broken tests.
 
 ## Multi-Agent Workflow
@@ -24,20 +24,20 @@ For complex features, follow `AGENT_TEAM.md` and `shared-memory.md`:
 - Stop at mandatory human gates: merge, security changes, architecture changes, production release.
 
 ## Domain Routes
+Canonical source for the full routing table: `AGENTS.md`. Key shortcuts:
+
 | Task | Read first |
 |---|---|
 | Product validation | `PRODUCT.md` |
 | Architecture / ADRs | `ARCHITECTURE.md` |
-| Planning / process | `DEVELOPMENT_PROCESS.md` |
 | Code changes | `CODING_RULES.md` |
 | UI/UX | `UI_RULES.md`, `DESIGN_SYSTEM.md` |
 | Security | `SECURITY.md` |
-| Performance | `PERFORMANCE.md` |
+| Incident response | `INCIDENT_RESPONSE.md` |
+| Model governance | `AI_MODEL_GOVERNANCE.md` |
 | Tests | `TESTING.md` (AI-TDD: failing test first) |
 | Review | `REVIEW_PROCESS.md`, `PR_REVIEW.md` |
 | Release | `RELEASE.md` |
-| Git | `GIT_WORKFLOW.md` |
-| Android | `ANDROID_RULES.md` |
 
 ## Escalation Triggers
 Stop and ask the human if:

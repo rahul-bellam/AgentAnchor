@@ -57,7 +57,7 @@ If the recommended alternative differs significantly from the approved spec or i
 ## Planning Rules
 
 ### MUST
-- Break every feature into tasks that each fit in one PR (target ≤ 300 changed lines).
+- Break every feature into tasks that each fit in one PR (target ≤ 300 changed lines, per AI_AGENT_CONSTITUTION.md Rule 6).
 - Write a `FEATURE_PLAN.md` before multi-step work.
 - Identify dependencies between tasks before starting.
 - Define done for each task using [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md).

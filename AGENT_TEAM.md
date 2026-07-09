@@ -159,7 +159,7 @@ If agents disagree or a rule conflict arises:
 
 ## Success Metrics
 A well-run agent team produces:
-- Small PRs (< 300 lines)
+- Small PRs (< 300 lines, per AI_AGENT_CONSTITUTION.md Rule 6)
 - Passing CI on first review
 - Few post-merge bugs
 - Clear decision history

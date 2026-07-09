@@ -31,3 +31,6 @@ Thumbs.db
 # Uncomment the next lines if you prefer to commit only decision-log.md and templates.
 # team-memory/ACTIVE-TASK.md
 # team-memory/REVIEW-QUEUE.md
+
+# Docs excluded from version control
+PUSH_GUIDE.md

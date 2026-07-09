@@ -6,9 +6,9 @@ Before every task, read this file, then read the documents routed by [AGENTS.md]
 ## Absolute Rules
 1. Humans approve; you propose. Never merge, deploy, or release autonomously.
 2. Read [AI_AGENT_CONSTITUTION.md](AI_AGENT_CONSTITUTION.md) first if any rule conflict arises.
-3. Never touch auth, authorization, cryptography, payments, PII, or infrastructure without explicit human approval.
+3. Never touch auth, authorization, cryptography, payments, PII handling, or infrastructure without explicit human approval.
 4. Every AI-assisted commit MUST include `Co-Authored-By: Claude <claude@anthropic.com>` in the commit message body.
-5. No PR may exceed 500 changed lines; prefer < 300.
+5. PR size limit per AI_AGENT_CONSTITUTION.md Rule 6: max 500 changed lines (hard limit); prefer < 300.
 6. Dead code, unexplained changes, and broken tests are forbidden.
 
 ## How to Start a Task
@@ -30,6 +30,8 @@ If the user says "orchestrator" or "agent team":
 - Write behavior-focused tests per [TESTING.md](TESTING.md).
 - Optimize only against targets in [PERFORMANCE.md](PERFORMANCE.md).
 - For UI work, follow [UI_RULES.md](UI_RULES.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+- For incidents, follow [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md).
+- For model/provider selection, follow [AI_MODEL_GOVERNANCE.md](AI_MODEL_GOVERNANCE.md).
 
 ## When to Stop and Ask
 - The prompt is ambiguous.

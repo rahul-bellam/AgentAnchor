@@ -33,7 +33,7 @@ Before committing:
 Before pushing:
 - [ ] Branch is correctly named and based on the right target.
 - [ ] All tests pass locally.
-- [ ] Diff is ≤ 500 changed lines.
+- [ ] Diff is within limits per AI_AGENT_CONSTITUTION.md Rule 6 (≤ 500 changed lines).
 - [ ] No merge conflicts.
 - [ ] PR description drafted.
 

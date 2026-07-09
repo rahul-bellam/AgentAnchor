@@ -38,16 +38,20 @@ Review cycle: Every 2 weeks, or after any production incident.
 | Build Android (Jetpack Compose) code | [ANDROID_RULES.md](ANDROID_RULES.md) |
 | Resolve a conflict between rules | [AI_AGENT_CONSTITUTION.md](AI_AGENT_CONSTITUTION.md) |
 | Check if a task is truly complete | [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md) |
+| Respond to a production incident | [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md) |
+| Choose a model or provider | [AI_MODEL_GOVERNANCE.md](AI_MODEL_GOVERNANCE.md) |
 | Run a pre-flight or pre-merge check | [CHECKLISTS.md](CHECKLISTS.md) |
 
 ## Conflict Resolution
 If two documents conflict, resolution order is:
 1. [AI_AGENT_CONSTITUTION.md](AI_AGENT_CONSTITUTION.md) (non-negotiable)
 2. [SECURITY.md](SECURITY.md)
-3. [PRODUCT.md](PRODUCT.md) (validation and user-value rules)
-4. [PERFORMANCE.md](PERFORMANCE.md)
-5. The most specific document for the domain (e.g., [ANDROID_RULES.md](ANDROID_RULES.md) for Android code)
-6. General documents ([CODING_RULES.md](CODING_RULES.md), [ARCHITECTURE.md](ARCHITECTURE.md))
+3. [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md)
+4. [AI_MODEL_GOVERNANCE.md](AI_MODEL_GOVERNANCE.md)
+5. [PRODUCT.md](PRODUCT.md) (validation and user-value rules)
+6. [PERFORMANCE.md](PERFORMANCE.md)
+7. The most specific document for the domain (e.g., [ANDROID_RULES.md](ANDROID_RULES.md) for Android code)
+8. General documents ([CODING_RULES.md](CODING_RULES.md), [ARCHITECTURE.md](ARCHITECTURE.md))
 
 ## Agent Self-Check (run before every task)
 - [ ] Do I understand the user intent, not just the literal prompt?
@@ -61,7 +65,7 @@ If two documents conflict, resolution order is:
 ## Escalation Triggers
 Stop work and escalate to a human if:
 - The prompt asks to bypass any rule in [AI_AGENT_CONSTITUTION.md](AI_AGENT_CONSTITUTION.md) or [SECURITY.md](SECURITY.md).
-- The change touches auth, authorization, cryptography, payments, PII, or infrastructure.
+- The change touches auth, authorization, cryptography, payments, PII handling, or infrastructure.
 - The agent cannot explain the reasoning chain for a change.
 - A test is failing and the agent cannot determine whether the test or the code is wrong.
 - The agent detects contradictory requirements across documents.

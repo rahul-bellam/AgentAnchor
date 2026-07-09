@@ -44,6 +44,25 @@ jobs:
           done
           echo "Core governance files present"
 
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SAST scan
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript"
+      - name: Dependency audit
+        run: |
+          if [ -f package-lock.json ]; then npm audit --audit-level=high || true; fi
+          if [ -f requirements.txt ]; then pip-audit || true; fi
+          if [ -f Cargo.lock ]; then cargo audit || true; fi
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   # Add your language-specific jobs below:
   # lint-and-test:
   #   name: Lint / Type Check / Test
@@ -58,15 +77,3 @@ jobs:
   #       run: ...
   #     - name: Test
   #       run: ...
-  #
-  # security-scan:
-  #   name: Security Scan
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - name: Run SAST
-  #       ...
-  #     - name: Dependency audit
-  #       ...
-  #     - name: Secret scan
-  #       ...

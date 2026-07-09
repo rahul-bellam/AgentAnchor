@@ -7,6 +7,7 @@ PRs are the primary checkpoint for quality. This document defines how PRs are st
 **A PR is a unit of reviewable intent. If it cannot be reviewed in under 15 minutes, it is too big.**
 
 ## PR Size Limits
+Per AI_AGENT_CONSTITUTION.md Rule 6:
 - Target: ≤ 300 changed lines.
 - Hard limit: 500 changed lines.
 - If a task exceeds the limit, split it into stacked PRs. [28](https://www.buildmvpfast.com/blog/git-workflow-ai-assisted-development-agent-commits-2026)

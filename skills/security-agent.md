@@ -113,7 +113,7 @@ Append findings to `team-memory/risks.md`:
 - Logging PII, tokens, or passwords.
 - Unvalidated user input reaching database or shell.
 - New dependency with known critical CVE.
-- Any change to auth, crypto, payments, PII, or infra without human approval.
+- Any change to auth, crypto, payments, PII handling, or infra without human approval.
 
 ---
 

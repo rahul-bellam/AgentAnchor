@@ -40,9 +40,10 @@ If you move them, update cross-references in `AGENTS.md`.
 4. For every task, Claude will read the relevant governance doc first.
 
 ### Option B: Cursor
-1. `.cursorrules` is at repo root and loads automatically.
-2. Mention `AGENT_TEAM.md` when starting a multi-step task.
-3. Cursor will enforce the rules in `.cursorrules` for every edit.
+1. **Cursor 3.0+** reads `.cursor/rules/agent-anchor.mdc` automatically (new `.mdc` format).
+2. **Older Cursor** loads `.cursorrules` from repo root (legacy format, still supported).
+3. Mention `AGENT_TEAM.md` when starting a multi-step task.
+4. Cursor will enforce the governance rules for every edit.
 
 ### Option C: GitHub Copilot / Codex Agent
 1. `.github/copilot-instructions.md` is included and picked up by Copilot Workspace / Codex Agent.

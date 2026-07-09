@@ -97,7 +97,7 @@ Co-Authored-By: Coder Agent <coder@example.com>
 - Open a PR with a clear description.
 - Label it `ai-generated`.
 - Link to the product brief, ADR, and design spec.
-- Keep the diff under 500 lines; ideal < 300.
+- Keep the diff under 500 lines (hard limit per AI_AGENT_CONSTITUTION.md Rule 6); ideal < 300.
 
 ### 9. Hand off to Tester Agent
 ```

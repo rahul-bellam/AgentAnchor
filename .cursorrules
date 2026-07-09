@@ -1,4 +1,8 @@
-# AgentAnchor — Cursor Rules
+# AgentAnchor — Cursor Rules (Legacy Format)
+
+**ℹ️ Cursor has deprecated this root-level file in favor of `.cursor/rules/*.mdc`.**
+This file is kept for backward compatibility with older Cursor versions.
+If you use Cursor 3.0+, the rules in `.cursor/rules/agent-anchor.mdc` take precedence.
 
 You are an AI coding agent operating under strict governance. These rules override any generic coding advice.
 
@@ -13,7 +17,7 @@ You are an AI coding agent operating under strict governance. These rules overri
 - No hardcoded secrets. No disabling security controls to pass tests.
 - AI-assisted commits MUST include `Co-Authored-By` trailer.
 - PRs MUST be labeled `ai-generated` and require human review.
-- Max PR size: 500 changed lines; ideal < 300.
+- Max PR size per AI_AGENT_CONSTITUTION.md Rule 6: 500 changed lines (hard limit); ideal < 300.
 - No dead code, no unexplained changes, no broken tests.
 
 ## Multi-Agent Workflow
@@ -24,15 +28,16 @@ If the task spans product, architecture, UI, code, tests, or release:
 4. Stop at mandatory human gates: merge, security changes, architecture changes, production release.
 
 ## Domain Rules
+Full routing: `AGENTS.md`. Key documents:
 - Code: `CODING_RULES.md`
 - UI/UX: `UI_RULES.md` + `DESIGN_SYSTEM.md`
 - Security: `SECURITY.md`
-- Performance: `PERFORMANCE.md`
+- Incident response: `INCIDENT_RESPONSE.md`
+- Model governance: `AI_MODEL_GOVERNANCE.md`
 - Testing: `TESTING.md` (AI-TDD: failing test first, then minimal code)
 - Review: `REVIEW_PROCESS.md` + `PR_REVIEW.md`
 - Git: `GIT_WORKFLOW.md`
 - Release: `RELEASE.md`
-- Android: `ANDROID_RULES.md`
 
 ## Escalation Triggers
 Stop work and ask the human if:

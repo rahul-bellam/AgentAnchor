@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/agent-governance-toolkit/main/schemas/mcp-config.json",
+  "governance": {
+    "policyEngine": {
+      "provider": "agent-governance-toolkit",
+      "endpoint": "${MCP_POLICY_ENDPOINT}",
+      "apiKey": "${MCP_POLICY_API_KEY}"
+    },
+    "auditLog": {
+      "provider": "filesystem",
+      "path": "team-memory/audit.log"
+    }
+  },
+  "servers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      }
+    }
+  },
+  "tools": {
+    "allowed": ["read", "write", "edit", "search", "list"],
+    "blocked": ["exec", "shell", "delete", "rm"]
+  },
+  "security": {
+    "sandbox": {
+      "enabled": true,
+      "type": "docker",
+      "image": "mcp-sandbox:latest"
+    },
+    "rateLimit": {
+      "requestsPerMinute": 30,
+      "burstSize": 10
+    }
+  }
+}

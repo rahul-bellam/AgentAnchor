@@ -21,10 +21,13 @@ This repo fixes that by giving your agents a rulebook, a team structure, and a d
 | [AI_AGENT_CONSTITUTION.md](AI_AGENT_CONSTITUTION.md) | Non-negotiable rules that override everything |
 | [AGENT_TEAM.md](AGENT_TEAM.md) | Multi-agent team skill: orchestrator, coder, tester, reviewer, security, etc. |
 | [CLAUDE.md](CLAUDE.md) | Claude Code auto-loaded instructions |
-| [.cursorrules](.cursorrules) | Cursor auto-loaded rules |
+| [.cursorrules](.cursorrules) | Cursor rules (legacy format) |
+| [.cursor/rules/agent-anchor.mdc](.cursor/rules/agent-anchor.mdc) | Cursor project rules (new .mdc format) |
 | [.clinerules](.clinerules) | Cline / Roo Code auto-loaded rules |
 | [.github/copilot-instructions.md](.github/copilot-instructions.md) | GitHub Copilot / Codex Agent instructions |
-| [.github/workflows/governance-gates.yml](.github/workflows/governance-gates.yml) | CI gates for diff size, AI attribution, and governance docs |
+| [.github/workflows/governance-gates.yml](.github/workflows/governance-gates.yml) | CI gates for diff size, AI attribution, security scans, and governance docs |
+| [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md) | Incident response, kill switch, and post-mortem protocol |
+| [AI_MODEL_GOVERNANCE.md](AI_MODEL_GOVERNANCE.md) | Approved models, providers, data classification, and compliance |
 | [PRODUCT.md](PRODUCT.md) | Validate ideas before writing code |
 | [DOCUMENTATION.md](DOCUMENTATION.md) | Single chronological decision log |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | ADRs, boundaries, maintainability rules |
@@ -42,6 +45,33 @@ This repo fixes that by giving your agents a rulebook, a team structure, and a d
 | [ANDROID_RULES.md](ANDROID_RULES.md) | Jetpack Compose / Kotlin specifics |
 | [CHECKLISTS.md](CHECKLISTS.md) | Pre-flight, pre-review, pre-release checklists |
 | [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md) | What "done" actually means |
+
+## Adopt in 5 Minutes
+
+```bash
+# 1. Copy everything into your project
+cp -r AgentAnchor/* /your-project/
+cd /your-project
+
+# 2. Add the CI gate (one file, zero config)
+#    .github/workflows/governance-gates.yml already exists — uncomment your stack
+
+# 3. Tell your AI agent to read AGENTS.md first
+#    For Cursor:     .cursor/rules/agent-anchor.mdc loads automatically
+#    For Claude:     CLAUDE.md loads automatically
+#    For Copilot:    .github/copilot-instructions.md loads automatically
+#    For any agent:  paste "Read AGENTS.md" as your system prompt
+
+# 4. Start your first task
+#    See QUICKSTART.md for a full walkthrough
+```
+
+**Week 1 enforcement (start here, add more later):**
+- `Co-Authored-By` trailer on AI commits
+- PR size ≤ 500 lines
+- Agent must read `AGENTS.md` before coding
+
+**Week 2+:** Enable security scans, require spec before code, run the multi-agent team.
 
 ## Quick Start
 
@@ -69,10 +99,12 @@ See [QUICKSTART.md](QUICKSTART.md) for:
 
 ## Status
 
-Version: 1.0.0  
-Last validated: 2026-07-03  
+Version: 1.1.0  
+Last validated: 2026-07-09  
 Review cycle: Every 2 weeks or after any production incident
 
 ## License
+
+MIT — see [LICENSE](LICENSE) for details.
 
 This governance stack is a living operational document. Adapt it to your team, enforce it in CI, and update it as your product matures.

@@ -24,20 +24,20 @@ For complex features, follow `AGENT_TEAM.md`:
 - Use handoff format: TASK / CONTEXT / ARTIFACTS / GATE / NEXT / BLOCKERS.
 
 ## Domain References
+Full routing table: `AGENTS.md`. Key shortcuts:
+
 | Task | Read first |
 |---|---|
 | Product validation | `PRODUCT.md` |
 | Architecture / ADRs | `ARCHITECTURE.md` |
-| Planning / process | `DEVELOPMENT_PROCESS.md` |
 | Code changes | `CODING_RULES.md` |
 | UI/UX | `UI_RULES.md`, `DESIGN_SYSTEM.md` |
 | Security | `SECURITY.md` |
-| Performance | `PERFORMANCE.md` |
+| Incident response | `INCIDENT_RESPONSE.md` |
+| Model / provider selection | `AI_MODEL_GOVERNANCE.md` |
 | Tests | `TESTING.md` |
 | Review | `REVIEW_PROCESS.md`, `PR_REVIEW.md` |
 | Release | `RELEASE.md` |
-| Git | `GIT_WORKFLOW.md` |
-| Android | `ANDROID_RULES.md` |
 
 ## When to Stop and Escalate
 - Ambiguous or contradictory requirements.
