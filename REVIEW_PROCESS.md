@@ -43,7 +43,7 @@ Before submitting for review, the agent MUST:
 - Are names clear?
 
 ### Fourth Pass: Security & Performance
-- Does it touch auth, crypto, payments, PII, or infra?
+- Does it touch auth, crypto, payments, PII handling, or infra?
 - Are there new dependencies? Are they vetted?
 - Are there N+1 queries, unnecessary allocations, or main-thread work?
 - Are secrets handled correctly?

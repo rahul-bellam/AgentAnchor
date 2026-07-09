@@ -37,7 +37,7 @@ Before/after if applicable.
 
 ## Required Labels
 - `ai-generated` — any PR containing AI-generated code.
-- `security` — touches auth, crypto, payments, PII, infra.
+- `security` — touches auth, crypto, payments, PII handling, infra.
 - `performance` — touches hot paths or resource usage.
 - `breaking` — changes public API or behavior.
 - `ui` — changes user interface.

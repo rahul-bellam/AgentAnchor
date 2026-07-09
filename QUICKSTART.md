@@ -138,7 +138,7 @@ Read skills/ui-agent.md, UI_RULES.md, and DESIGN_SYSTEM.md. Read the product bri
 ---
 
 ### Security Agent
-**When to use:** Any change touching auth, crypto, payments, PII, infra, or before final merge/release.
+**When to use:** Any change touching auth, crypto, payments, PII handling, infra, or before final merge/release.
 
 **Prompt:**
 ```
@@ -329,7 +329,7 @@ jobs:
 
 Humans MUST approve before:
 - Any merge to `main`
-- Any security-critical change (auth, crypto, payments, PII, infra)
+- Any security-critical change (auth, crypto, payments, PII handling, infra)
 - Any architecture/technology change
 - Any production release
 - Any override of the constitution

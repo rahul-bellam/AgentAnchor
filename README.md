@@ -68,7 +68,7 @@ cd /your-project
 
 **Week 1 enforcement (start here, add more later):**
 - `Co-Authored-By` trailer on AI commits
-- PR size ≤ 500 lines
+- PR size ≤ 500 lines (per AI_AGENT_CONSTITUTION.md Rule 6)
 - Agent must read `AGENTS.md` before coding
 
 **Week 2+:** Enable security scans, require spec before code, run the multi-agent team.

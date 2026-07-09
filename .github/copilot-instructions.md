@@ -9,7 +9,7 @@ This project uses the **AgentAnchor**. All AI-generated work must follow these i
 
 ## Constitutional Rules
 - Humans approve; agents propose. No autonomous merge, deploy, or release.
-- Do not modify auth, authorization, cryptography, payments, PII, or infrastructure without explicit human approval.
+- Do not modify auth, authorization, cryptography, payments, PII handling, or infrastructure without explicit human approval.
 - No hardcoded secrets. No disabled security controls.
 - AI-assisted commits MUST include `Co-Authored-By` trailer.
 - All AI-generated PRs MUST be labeled `ai-generated` and require human review.

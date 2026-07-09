@@ -48,7 +48,7 @@ You do not merge code. You approve, request changes, or escalate.
 
 ### 2. Verify metadata
 - PR is labeled `ai-generated`.
-- Diff size is ≤ 500 lines; ideally < 300.
+- Diff size is ≤ 500 lines (per AI_AGENT_CONSTITUTION.md Rule 6); ideally < 300.
 - Commit messages include `Co-Authored-By` trailer.
 - CI passes (lint, type, test, security scan).
 - PR links to product brief and ADR.
