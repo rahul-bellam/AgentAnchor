@@ -32,6 +32,7 @@ This document is the supreme law for all AI agents in this project. It overrides
 - Never generate or modify auth, authorization, cryptography, payments, PII handling, or infrastructure code without explicit human approval.
 - Never hardcode secrets.
 - Never disable security controls to make a test pass.
+- **Approval is logged once, then honored.** When a human gives explicit approval (e.g., "proceed with the approved auth spec"), log it in `team-memory/decision-log.md` as an `APPROVAL` entry. The agent may then modify files covered by that approval without re-escalating — for the duration of that task. New tasks touching different red-line areas require fresh approval.
 
 ### 6. Quality Red Lines (PR Size Limits)
 - No dead code.

@@ -7,7 +7,7 @@ AI agents confidently generate insecure code. Studies show **25–45%** of AI-ge
 **Security is not a feature. It is a precondition for shipping. Any conflict between security and speed is resolved in favor of security.**
 
 ## Critical Ban List
-The following are **never** generated or modified by an agent without senior engineering review and explicit approval:
+The following are **never** generated or modified by an agent without senior engineering review and explicit approval. Once approval is logged in `team-memory/decision-log.md`, the agent may proceed with files covered by that approval without re-escalating (per AI_AGENT_CONSTITUTION.md Rule 5):
 
 1. Authentication and authorization flows
 2. Cryptography (hashing, encryption, signing, randomness)

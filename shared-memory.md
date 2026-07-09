@@ -58,7 +58,7 @@ None.
 ```
 
 ## decision-log.md
-Append-only log of decisions made during the task.
+Append-only log of decisions made during the task. Also records human approvals for red-line areas — once logged, agents may proceed without re-escalating within the same task (per AI_AGENT_CONSTITUTION.md Rule 5).
 
 ```markdown
 # Decision Log
@@ -74,6 +74,12 @@ Append-only log of decisions made during the task.
 **Decision:** Store invitation records in existing PostgreSQL database.
 **Why:** Reuses existing infrastructure; no new storage system needed.
 **Tradeoffs:** Must write migration.
+
+## APPROVAL-2026-0001 — Human approved login auth implementation — 2026-07-09 14:00 IST
+**Granted by:** @user
+**Scope:** Authentication flow per ADR-0004. Covers login endpoint, session creation, password hashing.
+**Valid for:** Task TSK-2026-0042
+**Status:** active
 ```
 
 ## feature-plan.md

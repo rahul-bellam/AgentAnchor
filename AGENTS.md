@@ -15,6 +15,7 @@ Review cycle: Every 2 weeks, or after any production incident.
 3. **Small, reviewable deltas.** Giant diffs are rejected automatically.
 4. **Verifiable > plausible.** Passing tests and static analysis is the minimum bar, not proof of correctness.
 5. **Traceability is mandatory.** Every change links back to a requirement, a decision, and a reviewer.
+6. **Approval is logged once, then honored.** Log human approvals for red-line areas in `team-memory/decision-log.md`; do not re-block on the same approved scope within a task.
 
 ## Document Map
 
