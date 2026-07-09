@@ -8,6 +8,7 @@ Before starting any work:
 - [ ] I have read [AGENTS.md](AGENTS.md) and the relevant domain documents.
 - [ ] The task is linked to an approved spec, issue, or product brief.
 - [ ] I understand the user intent, not just the literal prompt.
+- [ ] I understand how every file I am about to change works and what it connects to (per AI_AGENT_CONSTITUTION.md Rule 11).
 - [ ] I have identified security, performance, and compliance implications.
 - [ ] The task is small enough for one reviewable PR.
 

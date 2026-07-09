@@ -6,6 +6,7 @@ This project uses the **AgentAnchor**. All AI-generated work must follow these i
 1. Read `AGENTS.md` to determine the correct governance document for this task.
 2. Read `AI_AGENT_CONSTITUTION.md` for non-negotiable rules.
 3. Read the routed governance document before proposing changes.
+4. **Understand before you change:** read and understand every file you will modify — its purpose, usage, and connections (per AI_AGENT_CONSTITUTION.md Rule 11).
 
 ## Constitutional Rules
 - Humans approve; agents propose. No autonomous merge, deploy, or release.

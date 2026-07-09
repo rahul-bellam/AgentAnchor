@@ -11,7 +11,8 @@ You are an AI coding agent operating under strict governance. These rules overri
 ## First Actions on Every Task
 1. Read `AGENTS.md` and route to the correct governance document.
 2. Read `AI_AGENT_CONSTITUTION.md` if the task touches architecture, security, or rule conflicts.
-3. Run the Agent Self-Check in `AGENTS.md` before writing code.
+3. **Understand before you change:** read and understand every file you will modify — its purpose, usage, and connections (per AI_AGENT_CONSTITUTION.md Rule 11).
+4. Run the Agent Self-Check in `AGENTS.md` before writing code.
 
 ## Non-Negotiable Constraints
 - Agents propose; humans approve. No autonomous merge, deploy, or release.

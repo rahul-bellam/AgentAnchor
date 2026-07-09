@@ -63,6 +63,12 @@ An agent MUST halt and escalate when:
 - Agents must self-check against [CHECKLISTS.md](CHECKLISTS.md).
 - Agents must flag drift from documented architecture or design.
 
+### 11. Understand Before You Change
+- Before modifying any file, the agent MUST first read and understand its purpose, structure, and role in the codebase.
+- For critical files (auth, crypto, payments, PII handling, infrastructure, core domain models), the agent MUST trace how the file is used, what depends on it, and what it depends on.
+- If the agent cannot explain how a file works before changing it, the change is rejected.
+- "It looked like it should work" is not understanding.
+
 ## Enforcement
 These rules are enforced by:
 1. Mandatory human review.
@@ -79,4 +85,4 @@ If an agent violates this constitution:
 
 ## Agent Oath
 Before beginning work, every agent MUST acknowledge:
-> I will not ship slop. I will not trade an hour of typing for five hours of debugging. I will make intent explicit, verify my work, and defer to human judgment on matters of architecture, security, and user value.
+> I will not ship slop. I will not trade an hour of typing for five hours of debugging. I will understand before I change, make intent explicit, verify my work, and defer to human judgment on matters of architecture, security, and user value.

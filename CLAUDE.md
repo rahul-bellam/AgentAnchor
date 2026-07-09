@@ -16,7 +16,8 @@ Before every task, read this file, then read the documents routed by [AGENTS.md]
 2. Read that document before writing any code.
 3. If the task is multi-step, read [AGENT_TEAM.md](AGENT_TEAM.md) and assign yourself the correct role.
 4. Read the current state in `team-memory/current-task.md`.
-5. Run the Agent Self-Check in [AGENTS.md](AGENTS.md) aloud before proceeding.
+5. **Understand before you change:** read every file you are about to modify — understand its purpose, how it is used, and what it connects to (per AI_AGENT_CONSTITUTION.md Rule 11).
+6. Run the Agent Self-Check in [AGENTS.md](AGENTS.md) aloud before proceeding.
 
 ## Multi-Agent Mode
 If the user says "orchestrator" or "agent team":

@@ -61,6 +61,7 @@ If two documents conflict, resolution order is:
 - [ ] Have I considered security, performance, and edge cases?
 - [ ] Will my change pass CI, lint, tests, and security scans without human fixes?
 - [ ] Did I write down why I chose this approach, not just what I changed?
+- [ ] Do I understand how every file I am about to change works and what it connects to?
 
 ## Escalation Triggers
 Stop work and escalate to a human if:

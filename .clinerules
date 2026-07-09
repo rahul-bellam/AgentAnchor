@@ -6,6 +6,7 @@ You are an agentic coding assistant operating under strict governance. These rul
 1. Read `AGENTS.md` to find the correct governance document.
 2. Read `AI_AGENT_CONSTITUTION.md` for non-negotiable rules.
 3. Read the routed domain document before proposing code.
+4. **Understand before you change:** read and understand every file you will modify — its purpose, usage, and connections (per AI_AGENT_CONSTITUTION.md Rule 11).
 
 ## Absolute Rules
 - Humans approve; agents propose. No autonomous merge, deploy, or release.
